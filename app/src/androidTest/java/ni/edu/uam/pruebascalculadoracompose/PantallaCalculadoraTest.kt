@@ -29,4 +29,19 @@ class PantallaCalculadoraTest {
             .onNodeWithTag("resultado")
             .assertTextEquals("8")
     }
+
+    @Test
+    fun verificarBotonRestarYResultado() {
+        composeTestRule.setContent {
+            PantallaCalculadora()
+        }
+
+        composeTestRule
+            .onNodeWithText("Restar")
+            .performClick()
+
+        composeTestRule
+            .onNodeWithTag("resultado")
+            .assertTextEquals("6")
+    }
 }
